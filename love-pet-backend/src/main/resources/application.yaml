@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        max-age: 2592000
+
+spring:
+  application:
+    name: love-pet-backend
+#  profiles:
+#    active: local
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/love_pet
+    username: root
+    password: 123456
+  session:
+    store-type: jdbc
+    timeout: 259200
+    jdbc:
+      initialize-schema: always
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+knife4j:
+  enable: true
+  openapi:
+    title: 接口文档
+    version: 1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - com.pet.lovepet.controller
+
+# 文件上传配置
+file:
+  upload:
+    path: uploads  # 文件上传根目录
+    max-size: 10MB  # 单个文件最大大小
+    allowed-types: jpg,jpeg,png,gif,bmp,webp  # 允许的文件类型
